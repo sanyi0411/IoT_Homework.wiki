@@ -13,7 +13,7 @@
 - There are two red thingy between the two plates: these are the motor controllers
 - The wires from the batteries should be connected to these controllers. One battery should have two wires coming out of it. One battery should be connected to each motor controller
 - If the batteries are good, a small red light should come up on each of the motor controllers
-- There is a green board on the top of the car, that looks like a small computer. Like the insides of a computer. It is beacuse it is really a small computer
+- There is a green board on the top of the car, that looks like a small computer. Like the insides of a computer. It is beacuse it is in fact a small computer
 - The two 9V batteries will power the wheels but you'll need something else to power the board
 - Chances are you got a power adaptor too, with the car. It is a wall plug so plug it in a wall outlet
 - If not, you will need a power bank and a cable for that. The cable should be that one end fits in the power bank (usually USB type A) and the other end goes in the board
@@ -21,4 +21,4 @@
 
 ![power_in](images/12.jpg)
 
-- There are two very small LEDs on the board. One red and one green, next to each other and next to the USB-C port. When plug in the power cable, both LEDs should turn on. The red should stay on consistently. The green, for the first 20-30sec, should flash randomly, than it should go out. If it's something else, e.g they flash in a particular pattern, something is wrong with a board. Please give the car back to the one you received from
+- There are two very small LEDs on the board. One red and one green, next to each other and next to the USB-C port. When you plug the power cable in, both LEDs should turn on. The red should stay on consistently. The green, for the first 20-30sec, should flash randomly, than it should go out. If it's something else, e.g they flash in a particular pattern, something is wrong with a board. Please give the car back to the one you received from
