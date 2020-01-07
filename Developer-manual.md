@@ -2,6 +2,16 @@
 ## Table of contents
 - [The task](##the-task)
 - [The hardware](##the-hardware)
+    - [Chassis](###chassis)
+    - [Motor controller](###motor-controller)
+    - [Batteries](###batteries)
+    - [Breadboard](###breadboard)
+    - [Jumper cables](###jumper-cables)
+    - [Raspberry Pi](###raspberry-pi)
+    - [Camera](###camera)
+    - [Ultrasonic sensor](###ultrasonic-sensor)
+- [Building the car](##building-the-car)
+- [The software](##the-software)
 
 ## The task
 As a sophomore computer engineering student at [Széchenyi István University](https://admissions.sze.hu/welcome), I took a course called "Microelectromechanical systems". Basically it was about microcontrollers, sensors and all the basic hardware around the world IoT. For the end of the semester, as a big homework, we had to do a project. It could be anything involving Arduino, Raspberry, ESP32 etc. Of course we had to consult with our teacher beforehand, but I don't remember anybody's idea turned down. The goal was to get to know one of these systems and start using them. At the end the more features you could complete and the more complicated they are (e.g. communication with other devices, collecting, storing and querying data, sending email or push notification to phone) the better grade you got.</br>
@@ -79,7 +89,7 @@ You can order ultrasonic sensor from [eBay](https://www.ebay.com/sch/i.html?_fro
 This is how I built it. If you have different hardware or would like to attach more sensors you may have to alter the assembly process
 1. Wire up the motors to the controller. You can wire two motors to one controller. Use the sketch below. When you are done, I advise you to check if it works correctly: take a jumper cable, connect one end to a 5V pin on your microcontroller, the other end to one of the *IN* pins on the L298N. On of the motors should start spinning.
 
-![motor_wire](image/10.png)
+![motor_wire](images/10.png)
 
 2. Assemble the car chassis but don't put the top plate on just yet. I made it so that the motors are mounted to the underside of the bottom plate. This way I had more space between the two plates
 3. Mount the motor controllers and batteries the to top of the bottom plate, so that they will be in the space between the two plates. The batteries should be at the very front and/or at the very end of the plate. Should you change the batteries later, this way you can get to them.
