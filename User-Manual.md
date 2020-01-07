@@ -22,3 +22,14 @@
 ![power_in](images/12.jpg)
 
 - There are two very small LEDs on the board. One red and one green, next to each other and next to the USB-C port. When you plug the power cable in, both LEDs should turn on. The red should stay on consistently. The green, for the first 20-30sec, should flash randomly, than it should go out. If it's something else, e.g they flash in a particular pattern, something is wrong with a board. Please give the car back to the one you received from
+
+## Download the app
+- There several different apps you can use to control the car, the following is just one of them
+- This app is for android but there are versions for iOS
+- Download [this app](https://play.google.com/store/apps/details?id=nextprototypes.BTSerialController)
+- This app lets you send an receive text based data via bluetooth
+
+![Android_app](images/13.jpg)
+
+- You can type in any text at the bottom row and hit **send** next or you can configure the buttons to immediately send any command
+- You can set up the buttons in any order you like but to command it sends should be the as I'll tell you becuase the car only responds to these commands
