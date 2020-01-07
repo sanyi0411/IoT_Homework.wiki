@@ -9,7 +9,7 @@ The project I choose was to build a small RC like car with a Raspberry Pi on top
 
 ## The hardware
 ### Chassis
-For the base of the car I ordered a chassis made from hard plastic with four wheels and four dc motors. This set, with all of it's parts is, in my opinion, the most popular for these kind of projects. It is easy to assemble, it comes with all the screws and nuts for that, however you will need a small screwdriver. The motors are brushed DC motors but they are said to be long lasting. I ordered the four-wheel-drive(4WD) version, which is a bit overkill for this project, the two-wheels-drive(2WD) version would have been enough. If you are planning to build something like this and you want a lot of different sensors on your car, you may run out of GPIO ports if you go with the 4WD, so my advice is to choose the 2WD unless you really need the 4WD.</br>
+For the base of the car I ordered a chassis made from hard plastic (acrylic a.k.a plexiglass) with four wheels and four dc motors. This set, with all of it's parts is, in my opinion, the most popular for these kind of projects. It is easy to assemble, it comes with all the screws and nuts for that, however you will need a small screwdriver. The motors are brushed DC motors but they are said to be long lasting. I ordered the four-wheel-drive(4WD) version, which is a bit overkill for this project, the two-wheels-drive(2WD) version would have been enough. If you are planning to build something like this and you want a lot of different sensors on your car, you may run out of GPIO ports if you go with the 4WD, so my advice is to choose the 2WD unless you really need the 4WD.</br>
 
 ![Car_chassis](images/1.jpg)
 
@@ -31,7 +31,7 @@ With this you can control either two DC motors or one stepper motor. The ones in
 It has 3 inputs in the front. If you use 4 AA batteries or a 9V battery like I did (see next section) or anything higher voltaged, up to 12V, you will have to connect your + wire to the left input, labeled **5 to 35V**. If your input voltage is higher than 12V, you need to remove the **12V Jumper**, so the 5V regulator can kick in. Your - wire must go to the middle input labeled **GND**. From here you also need a line to a **GND** pin on your microcontorller (it doesn't matter what board you use). The wires from the motor go on the two sides labeled **Motor A** and **Motor B**. These are outputs. On the motors there are two inputs (see pic below). You need to wire these to the controller output. It doesn't matter which cable goes to which side. If you swap the two cables to motor will spin in the opposite direction.</br>
 You can control the output of the contorller via the Input pins labeled **Input1** to **Input4**. If you want to control the speed of the motors, not just turning them on or off, you will need to connect these pins to PWM enabled pins on your microcontroller
 
-![DC_motor](4.png)
+![DC_motor](images/4.png)
 
 I also ordered this controller from a hungarian website to get it faster but, as I said before, if you are not in a hurry check out eBay, Aliexpress, Banggood for better prices.</br>
 [Hungarian webshop](https://shop.tavir.hu/product_info.php/meghajtas-motor-servo-motor-meghajtomodul-l298n-p-176)
@@ -49,9 +49,13 @@ With this, it is the same as before, red is +, black is -
 You can solder in all the cables or just twist the ends of the cables together but it's more complicated and more prone to errors, so I advise to use a breadboard. They are cheap and come in many different sizes</br>
 Order from eBay [here](https://www.ebay.com/sch/i.html?_from=R40&_trksid=m570.l1313&_nkw=breadboard&_sacat=0&LH_TitleDesc=0&_osacat=0&_odkw=l298n)
 
+![Breadboard](images/7.jpg)
+
 ### Jumper cables
 They are simple jumper cables, used for microcontrollers. They come in various sizes. Pay attention to that the ends can be either male or female</br>
 Order from eBay [here](https://www.ebay.com/sch/i.html?_from=R40&_trksid=m570.l1313&_nkw=jumper+cabel&_sacat=0&LH_TitleDesc=0&_osacat=0&_odkw=breadboard)
+
+![Jumper_cable](images/8.jpg)
 
 ### Raspberry Pi
 I never had a Raspberry Pi before and the new Pi4 just came out, so I went with that. I choose the 4GB version, which is way overkill for this project, but I plan to use it for other projects later so I might need it.</br>
@@ -59,15 +63,38 @@ I ordered it from a hungarian website. In this case it is not really true that f
 [Raspberry_Pi_4B_4GB](https://malnapc.hu/raspberry-pi-4-model-b-4gb) </br>
 You can check the official vendors for your country [here](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/?variant=raspberry-pi-4-model-b-1gb)
 
+![Pi4](images/9.jpg)
+
 ### Camera
 You can buy camera for the Pi from the same stores. I advise to get a case for the Pi ([eBay](https://www.ebay.com/itm/Clear-Acrylic-Case-Enclosure-Box-With-Camera-Bracket-For-Raspberry-Pi-4-Model-B/383352368782?hash=item594194ee8e:g:t7QAAOSwJ2teDutU)), one that also has a case for the camera, otherwise it will be pretty clumsy</br>
 Be aware that a case for the Pi 3 will not fit the Pi 4!</br>
 [Raspberry Pi camera](https://malnapc.hu/yis/raspberry-pi/kamera)
 
 ### Ultrasonic sensor
-You can order ultrasonic sensor from [eBay](https://www.ebay.com/sch/i.html?_from=R40&_trksid=m570.l1313&_nkw=ultrasonic+sensor&_sacat=0). They work by sending out a short burst of ultrasonic sound from one side, it bounces of the object in front of it and the other side of sensor picks up. It measures the time between sending the signal out and receiving it. We know the speed of sound, so we can calculate the distance of the object
+You can order ultrasonic sensor from [eBay](https://www.ebay.com/sch/i.html?_from=R40&_trksid=m570.l1313&_nkw=ultrasonic+sensor&_sacat=0). They work by sending out a short burst of ultrasonic sound from one side, it bounces of the object in front of it and the other side of sensor picks up. It measures the time between sending the signal out and receiving it. We know the speed of sound, so we can calculate the distance of the object. To mount it on the car you may need a bracket like [this](https://www.ebay.com/sch/i.html?_from=R40&_trksid=m570.l1313&_nkw=ultrasonic+sensor+bracket&_sacat=0)
 
 ![Ultrasonic_sensor](images/6.jpg)
 
-
 ## Building the car
+This is how I built it. If you have different hardware or would like to attach more sensors you may have to alter the assembly process
+1. Wire up the motors to the controller. You can wire two motors to one controller. Use the sketch below. When you are done, I advise you to check if it works correctly: take a jumper cable, connect one end to a 5V pin on your microcontroller, the other end to one of the *IN* pins on the L298N. On of the motors should start spinning.
+
+![motor_wire](image/10.png)
+
+2. Assemble the car chassis but don't put the top plate on just yet. I made it so that the motors are mounted to the underside of the bottom plate. This way I had more space between the two plates
+3. Mount the motor controllers and batteries the to top of the bottom plate, so that they will be in the space between the two plates. The batteries should be at the very front and/or at the very end of the plate. Should you change the batteries later, this way you can get to them.
+4. Have all the jumpers coming from the L298N to the microcontroller plugged in to the L298N. Once you put the top plate on, you won't be able reach them to plug these in
+5. Mount the breadboard and the microcontroller to the top of the top plate
+6. As put the top plate on place, lead all the jumpers, coming from the L298N, through the holes on the top plate, so that they reach the GPIO pins on the microcontroller
+7. If they are too short you can plug them in the breadboard and from there take another jumper to the GPIO pin
+8. You don't have to use exactly those GPIO pins on the microcontroller that I used. For the GND obviously use any GND on the board. For the ones that come from the L298N IN pins, you can use any PWM enabled GPIO pin on the board
+9. Wire them up something like this:
+
+![L298N_to_Pi](images/11.png)
+
+10. Mount the ultrasonic sensor to the front of the car chassis
+
+![Ultrasonic_to_Pi](images/12.png)
+
+
+## The software
