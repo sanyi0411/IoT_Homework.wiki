@@ -15,6 +15,7 @@
 - If the batteries are good, a small red light should come up on each of the motor controllers
 - There is a green board on the top of the car, that looks like a small computer. Like the insides of a computer. It is beacuse it is in fact a small computer
 - The two 9V batteries will power the wheels but you'll need something else to power the board
+- **NOTE:** My advice is not to plug in the power cable (described in the next steps) before downloading and setting up the app on your phone
 - Chances are you got a power adaptor too, with the car. It is a wall plug so plug it in a wall outlet
 - If not, you will need a power bank and a cable for that. The cable should be that one end fits in the power bank (usually USB type A) and the other end goes in the board
 - On the board there is only one power inlet (see pic below). It is a USB type-C port. Plug the other end of the power cable here. If doesn't fit, please don't force it. You may have the wrong type of cable
@@ -33,3 +34,25 @@
 
 - You can type in any text at the bottom row and hit **send** next or you can configure the buttons to immediately send any command
 - You can set up the buttons in any order you like but to command it sends should be the as I'll tell you becuase the car only responds to these commands
+- Click **PREFERENCE** in the upper right corner
+- Scroll down to the **OPTION** section
+- Set **DISPLAY TYPE** to **+TERMINAL LOG**. This way you can see the messages the car sends back to your phone
+
+![Display_type](images/14.jpg)
+
+- Scroll a bit more down until you see the **9 BUTTON MODE** option. You can enable it, if you don't want to see the 4x4, small buttons on the right. It's up to you
+
+![9_button_mode](images/17.jpg)
+
+- The next three options, Text box, Sent Data and Prevent sleep, is advised to be enabled
+- Scroll a bit more down, select **TERMINAL PREFERENCE**
+- Hex Address should be Off, and both NewLine Code set to LF
+
+![Terminal_preference](images/15.jpg)
+
+- Go back one page and scroll all the way down. Set **NewLine Code** to **CR+LF**
+
+![NewLine_Code](images/16.jpg)
+
+## Connect to the car
+- After doing an initial inspection on the car, as I said at the beginning, and plugging in the power cable to the correct plug...
