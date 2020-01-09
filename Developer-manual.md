@@ -104,7 +104,98 @@ This is how I built it. If you have different hardware or would like to attach m
 
 10. Mount the ultrasonic sensor to the front of the car chassis
 
-![Ultrasonic_to_Pi](images/12.png)
-
+![Ultrasonic_to_Pi](images/19.png)
 
 ## The software
+
+- **NOTE**: at the time of writing this it needs a lot of refactoring
+- The first step is to import all the necessary libraries. Only the Wheels class is self made, all the others are readily available trough pip install
+```Python
+import RPi.GPIO as GPIO
+import time
+import bluetooth
+import cv2
+import enum
+import numpy as np
+from wheels import Wheel
+```
+
+- Then there is a function that checks the distance with the car's ultrasonic sensor and return the distance
+```Python
+def check_distance():
+```
+
+- This part is needed to establish bluetooth connection with another device
+- As it is now, it is a blocking function, it won't go further until it connected
+```Python
+server_socket = bluetooth.BluetoothSocket(bluetooth.RFCOMM)
+port = 1
+server_socket.bind(("",port))
+server_socket.listen(1)
+client_socket,address = server_socket.accept()
+client_socket.setblocking(0)
+print ("Accepted connection from ",address)
+client_socket.send("Connected")
+```
+
+- In the next part we create the four wheel objects and set the GPIO pins up
+```Python
+#Setting up GPIO pins
+frontRight = Wheel(36, 32, 0)
+frontLeft = Wheel(40, 38, 0)
+rearRight = Wheel(35, 37, 0)
+rearLeft = Wheel(31, 33, 0)
+```
+
+- Then we open the Pi's camera. We send a message to the phone if it was succesful
+```Python
+#Opening camera
+cap = cv2.VideoCapture(0)
+    
+if cap.isOpened() == False:
+    print("Cannot open camera")
+else:
+    client_socket.send("\nCamera good")
+```
+
+- Then we start listening for commands from the bluetoot connection
+- In this form the receiving function throws an error if there is no incoming data. We just simply pass on that
+- You can set up the receiving function so that it's a blocking function and it won't go further until it received a new command
+- In this case we obviously don't want that
+```Python
+while True:
+    try:
+        data = client_socket.recv(1024)
+        print (data)
+    except:
+        pass
+```
+- After receiving the data we first check that tha car is not too close to a wall. If it is, we don't let it to move any further forward, only backward
+```Python
+if check_distance() <= 15 and data != b'stop':
+        frontRightForwPWM.ChangeDutyCycle(0)
+        ...
+```
+
+- Then we check all the normal commands and change the duty cycles of the PWM controllers accordingly
+```Python
+elif (data == b'w'):
+        if frontRight.dutyCycle < 100 and frontLeft.dutyCycle < 100 and drive == "manual":
+            frontRight.dutyCycle += 10
+```
+
+- In autonomuos mode we read one frame from the camera. We work this one frame one, control the car accordingly and continue. In the next cycle we read a new frame and work with that
+```Python
+elif (data == b'autodrive' or drive == "autonomous"):
+        drive = "autonomous"
+        ret, frame = cap.read()
+        height = frame.shape[0]
+        width = frame.shape[1]
+```
+
+- To this section we only get if the presses **exit**
+- In this case we close the connection
+```Python
+client_socket.close()
+server_socket.close()
+```
