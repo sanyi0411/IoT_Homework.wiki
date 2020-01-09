@@ -19,7 +19,7 @@ The project I choose was to build a small RC like car with a Raspberry Pi on top
 
 ## The hardware
 ### Chassis
-For the base of the car I ordered a chassis made from hard plastic (acrylic a.k.a plexiglass) with four wheels and four dc motors. This set, with all of it's parts is, in my opinion, the most popular for these kind of projects. It is easy to assemble, it comes with all the screws and nuts for that, however you will need a small screwdriver. The motors are brushed DC motors but they are said to be long lasting. I ordered the four-wheel-drive(4WD) version, which is a bit overkill for this project, the two-wheels-drive(2WD) version would have been enough. If you are planning to build something like this and you want a lot of different sensors on your car, you may run out of GPIO ports if you go with the 4WD, so my advice is to choose the 2WD unless you really need the 4WD.<br/>
+For the base of the car I ordered a chassis made from hard plastic (acrylic a.k.a plexiglass) with four wheels and four dc motors. This set, with all of it's parts is, in my opinion, the most popular for these kind of projects. It is easy to assemble, it comes with all the screws and nuts for that, however you will need a small screwdriver. The motors are brushed DC motors but they are said to be long lasting. I ordered the four-wheel drive (4WD) version, which is a bit overkill for this project, the two-wheel drive (2WD) version would have been enough. If you are planning to build something like this and you want a lot of different sensors on your car, you may run out of GPIO ports if you go with the 4WD, so my advice is to choose the 2WD unless you really need the 4WD.<br/>
 
 ![Car_chassis](images/1.jpg)
 
